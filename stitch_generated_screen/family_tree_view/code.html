@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FamilyWeave - Family Tree View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1e3a8a", // Navy
+                        "secondary": "#0d9488", // Teal
+                        "accent": "#ff8bcb",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1e1e1e",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .tree-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(30, 58, 138, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .dark .tree-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+        }
+        .tree-line {
+            position: absolute;
+            background-color: #cbd5e1;
+            z-index: 0;
+        }
+        .dark .tree-line {
+            background-color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display transition-colors duration-300">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary dark:text-slate-100">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-black leading-tight tracking-tight">FamilyWeave</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-64 !h-10">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+<div class="text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm" placeholder="Search family members..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold transition-all hover:opacity-90 active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="truncate">Add Member</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block text-yellow-400">light_mode</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBseOi-ofzTuo-ycLKvkIckOpki9oMhAtptpQNnaoQPkUJdK69iAPAoKDiByb3k050OCbY53i1eUmTw-Lqp32RDw0CkC-0IaafBQDh4R-QYIFaurTXHVS2fZ0JGXQQvN7ReXh345-TneOkmUxh35ofWx8l_-oS5oLCJI58gykjR8rQY6sfbJMr6-ZZmdRb7ZyULosBCCh6zp9MVxfm0OwoNd7zeXorpzt6AF8kfriDD1jzQRH18BB8JhTFiC0cLpo9qU70A9ZwHFfA");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col tree-pattern">
+<!-- Header Section -->
+<div class="px-6 md:px-10 pt-8 pb-4 flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="max-w-2xl">
+<h1 class="font-serif text-slate-900 dark:text-white text-5xl md:text-6xl font-black leading-tight">Our Family Tree</h1>
+<p class="font-serif text-slate-500 dark:text-slate-400 text-lg md:text-xl mt-2 italic">Connecting Generations Through Time</p>
+</div>
+<div class="flex bg-white dark:bg-slate-800 p-1 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<button class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold">Ancestors</button>
+<button class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700">Descendants</button>
+<button class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700">Timeline</button>
+</div>
+</div>
+<!-- Tree Canvas -->
+<div class="flex-1 min-h-[600px] p-6 md:p-10 relative overflow-auto flex justify-center">
+<!-- Tree Structure Visualization -->
+<div class="relative flex flex-col items-center gap-16 min-w-max pb-20">
+<!-- Generation 1 -->
+<div class="flex gap-24 relative">
+<!-- Male Node (Navy) -->
+<div class="flex flex-col items-center gap-2 group relative z-10">
+<div class="w-32 h-32 rounded-full border-[4px] border-primary bg-white dark:bg-slate-800 shadow-xl p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Robert Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtuGNqNu93niMNT6NYbp_MgFz18knCP4TYHRrc2fRpEcs_eRFFsd8bObTGAPRt1pSpD9VNrUIWK1lzmg5BiEY_Qe8s45zpVllORZPtDkUxPOScw2p2lVH7jX_vPjQUXUxBxsIUgePTiGcXWUZF1x3u5xfPNaI7ys16gN7Oik-FtctC45pq5tLXG33Zo708YUT3Ay6_iIlxVqpwyoAE8dUcdUSh86RZ_zXC5nA7hd0jF34U-RKK6yaMcqdX4vUkYIiqzP8LFaC8p2A');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">Robert Smith</p>
+<p class="text-xs text-slate-500">1920 - 1995</p>
+</div>
+<!-- Connection Lines -->
+<div class="tree-line w-[100px] h-[2px] left-full top-16 -ml-2"></div>
+</div>
+<!-- Female Node (Teal) -->
+<div class="flex flex-col items-center gap-2 group relative z-10">
+<div class="w-32 h-32 rounded-full border-[4px] border-secondary bg-white dark:bg-slate-800 shadow-xl p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Mary Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtWbgPvAUp1VlJ8hzgZmwDkRpZarrY7RkeQ3byTfHeix1vx2ka-Lyy1Jh8Rkw3wcQe2wv6XgWi4wKW2YFFkPZpDB4v1ZwebyU6a-daIcgpkpKOMfW2G9dXfrfauPPjBTF6BxQX286ijh-C-AQXAQ-aMubXfFEqU3-yifqcN9dsYNJB3TEYyFjNXn7gEGnL9GofSjst6KCY2BgIFS777e3ZJLpGWPbPyF1ixqGl4nVtPwli8mENKEgp7LF-oVbJanySx3Jg9UiAAOM');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">Mary Smith</p>
+<p class="text-xs text-slate-500">1924 - 2002</p>
+</div>
+</div>
+<!-- Horizontal Connector for Spouses -->
+<div class="absolute top-16 left-1/2 -translate-x-1/2 w-4 h-4 bg-primary/20 dark:bg-white/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-slate-400">favorite</span>
+</div>
+</div>
+<!-- Generation Connector Vertical -->
+<div class="tree-line w-[2px] h-16 absolute top-32 left-1/2 -translate-x-1/2"></div>
+<!-- Generation 2 -->
+<div class="flex gap-16 relative">
+<!-- Vertical Line split for children -->
+<div class="tree-line w-full max-w-[600px] h-[2px] absolute -top-8 left-1/2 -translate-x-1/2"></div>
+<!-- Child 1: Male -->
+<div class="flex flex-col items-center gap-2 group relative z-10 pt-8">
+<div class="tree-line w-[2px] h-8 absolute top-0"></div>
+<div class="w-28 h-28 rounded-full border-[4px] border-primary bg-white dark:bg-slate-800 shadow-lg p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of James Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVbxfmkGnF5Lhq2fzgAmsQmFRmWLOgRuLPOWltqUMconGlIJj1edFBFZQ_O1_F2TS8EOWDy5I_-Yn1QBfkdC5mI7diXikjbgy2A2z_v3yOVXadwNzCyCsiBr5dKTpxAsHZomlBMdxvsxlZBd7FMWsp5C3KwYkjVvznt33YGWiqxPUg5Icj6_nRMyRZbjNQ0BBUxbsLQSXGqAblM11ejftbmd_zMmX4x20L7bxG-BRzxj0Mpp_drxhNTcBzLQZ4luNR0Hc354VMaEM');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">James Smith</p>
+<p class="text-xs text-slate-500">1948 - Present</p>
+</div>
+</div>
+<!-- Child 2: Female -->
+<div class="flex flex-col items-center gap-2 group relative z-10 pt-8">
+<div class="tree-line w-[2px] h-8 absolute top-0"></div>
+<div class="w-28 h-28 rounded-full border-[4px] border-secondary bg-white dark:bg-slate-800 shadow-lg p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Sarah Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl8OorY_23N-U9uHlvDCMWZ1U7CZx9U2v6BJ2iaubDCGZI7OMYdx-0tDeJlqM5fedARYz37F9pWXcdOcQ6VPD6pEO9cBKI9uJJQqRB4Zgh1fC8_4qdF81hywOX0jxZEWcPTXsIxDaXgg9nqRAWFHhEFWOEDYWAO7osoc-Q4pI_Uzr5g6A_jR1yj0PlI3HXIe-pIt1cZaD9XNsBGhrGWY5uBF45oR0-PebMzCYwt0umbFA_FH7soB-ZKP_0XZpKB6n7Oeewbwd0exw');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">Sarah Smith</p>
+<p class="text-xs text-slate-500">1952 - Present</p>
+</div>
+</div>
+<!-- Child 3: Unknown -->
+<div class="flex flex-col items-center gap-2 group relative z-10 pt-8">
+<div class="tree-line w-[2px] h-8 absolute top-0"></div>
+<div class="w-28 h-28 rounded-full border-[4px] border-slate-400 bg-white dark:bg-slate-800 shadow-lg p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-300 text-5xl">person_outline</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">Unknown Ancestor</p>
+<p class="text-xs text-slate-500">Timeline Unknown</p>
+</div>
+</div>
+<!-- Child 4: Male -->
+<div class="flex flex-col items-center gap-2 group relative z-10 pt-8">
+<div class="tree-line w-[2px] h-8 absolute top-0"></div>
+<div class="w-28 h-28 rounded-full border-[4px] border-primary bg-white dark:bg-slate-800 shadow-lg p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Edward Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQOAs7ZDPrDhiawIaZtKho2LD5XomW2H52ouyOowD8hhv-rZ6kLmSV09OOlZU2f8TBQ4HRiPl5nHnZkntia1tL_90VQnclUmdVP-lCzEBwTJuE-v0R_7UmJ3UAYnlmbAx2vdjeyY1Einm88HM0CORpn4XvZJvMFQeNMp6Okq2C0NX0O9YizGRre7IRGLzyhxlilngrS2uqfgX1l-8Bxzi1MYMvrW9U5UqEqJaegfw67W3LBOMrAXpc5XMW3i4ex7xZuh-xklF3ofQ');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-slate-900 dark:text-white">Edward Smith</p>
+<p class="text-xs text-slate-500">1955 - Present</p>
+</div>
+</div>
+</div>
+<!-- Generation 3 -->
+<div class="flex gap-8 relative">
+<!-- Connector for Edward's children -->
+<div class="tree-line w-[2px] h-16 absolute -top-16 right-[15%]"></div>
+<div class="flex gap-12 pt-8">
+<!-- Child node -->
+<div class="flex flex-col items-center gap-2 group relative z-10">
+<div class="tree-line w-[200px] h-[2px] absolute -top-8 -right-4"></div>
+<div class="w-24 h-24 rounded-full border-[4px] border-primary bg-white dark:bg-slate-800 shadow-md p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Thomas Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUJB7rHldIA58HyPQOyBiSLfi3XNgvEidoL3ppeOY4arUk56T-WLl6ax08VrkCrYtkXMYgf0zKj7iH-qxbRSrNKcrsFOByKYtd4_5sMXcCzs1nORDEa9eZXtWMU6RNHhXZBLKI7XAtnrahd3nHL2Oxyfn2uBY_Pf1-wPRzFZnWmZvFBMpQxwX7dOZhw41KrqRBz1C-S2-4KnpGxN3Zvxw-ZXBPG5TBumUnlg2KjvlsKmxOwCX2W8wNBzEU8vPDIspLB8W8WzRHY4E');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-slate-900 dark:text-white">Thomas Smith</p>
+<p class="text-[10px] text-slate-500">1980 - Present</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group relative z-10">
+<div class="w-24 h-24 rounded-full border-[4px] border-secondary bg-white dark:bg-slate-800 shadow-md p-1 overflow-hidden transition-transform group-hover:scale-110 cursor-pointer">
+<div class="w-full h-full rounded-full bg-slate-100 bg-cover bg-center" data-alt="Portrait of Alice Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZdeCtaUmrxBv-EnVomtKbKLvMVFU0dnUDg0VXRhK4oTOddQGoHldr4j_09tZScMtmhN2v2F2yucjoFvZZAETyHqqle1Dcr-GwERrua2NirLHYTaCEVo7v9SvNmzukKKYqPCoPVSFJsSaIZztK5tuIo8GBUt0YpmX_P2T8booRCOl_v3cNPwg0hSkbqCiGDfrD0MhgS-1ZfQlTySl06sUN3QHJvKLDmnMF0uIQPRdsUmY3vL9eMA2rjlWRoU3tMYSLoVYffAH6HLA');"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-slate-900 dark:text-white">Alice Smith</p>
+<p class="text-[10px] text-slate-500">1982 - Present</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Controls -->
+<div class="fixed bottom-8 right-8 flex flex-col gap-3">
+<button class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+<button class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">center_focus_strong</span>
+</button>
+</div>
+</main>
+<!-- Navigation Bar Left (Overlay style) -->
+<aside class="fixed left-6 bottom-10 hidden lg:flex flex-col gap-2 p-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl z-40">
+<div class="p-3 rounded-xl bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">account_tree</span>
+</div>
+<div class="p-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">photo_library</span>
+</div>
+<div class="p-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">description</span>
+</div>
+<div class="p-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">history_toggle_off</span>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-700 my-1"></div>
+<div class="p-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+</div>
+</aside>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FamilyWeave - Add/Edit Member</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f4c5c", /* Navy / Deep Teal */
+                        "accent": "#26a69a",  /* Teal */
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0a191e",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<div class="layout-container flex flex-col min-h-screen">
+<!-- Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3">
+<div class="bg-primary text-white p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-2xl">account_tree</span>
+</div>
+<h2 class="text-xl font-bold font-display tracking-tight text-primary dark:text-accent">FamilyWeave</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary dark:hover:text-accent transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-accent transition-colors" href="#">Family Tree</a>
+<a class="text-sm font-medium text-primary dark:text-accent border-b-2 border-primary dark:border-accent pb-1" href="#">Members</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
+<img alt="User profile" data-alt="Portrait of a professional man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLhj5c5fw-F8LU03pCjq3Yna7PjdEGOnDeqzS5yfXvBtzd3Fe9rQeG1TKpeOglaOIuE7xTwOyHh4mqdH6cY0hT8BYTw0x7-tTwieIz3_UoKSQdB5NcuuIeOpBdSOac4tvcZIc1yZywfcVmW_i6zaF-1SKNiP2XGtscKLrkrnWkGmYKdF57qxiLP1LsQgDJ_3GG1nMaek46s_bUPHS_YfFrGpVL9KIo7MYn7S7889vcIWclf58ojNjhNeDQQZHiSvbbUgyzEPEKBd4"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-4xl mx-auto w-full px-4 py-8">
+<!-- Header Section -->
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-bold text-slate-900 dark:text-white">Add Family Member</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Document a new branch in your family history.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Cancel</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold shadow-lg shadow-primary/20 transition-all">Save Member</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Photo and Quick Actions -->
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold font-display mb-4">Profile Photo</h3>
+<div class="flex flex-col items-center gap-4">
+<div class="relative group cursor-pointer">
+<div class="w-40 h-40 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-slate-400">add_a_photo</span>
+</div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
+<span class="text-white text-xs font-bold">Change Photo</span>
+</div>
+</div>
+<div class="w-full">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Image URL</label>
+<input class="w-full text-sm bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="https://image-link.com" type="text"/>
+</div>
+<button class="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg transition-colors">
+                                Upload from Device
+                            </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold font-display">Status</h3>
+<span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold uppercase rounded">New Entry</span>
+</div>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative inline-flex items-center">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+</div>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Deceased</span>
+</label>
+</div>
+</div>
+<!-- Right Column: Main Form -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Basic Info -->
+<section class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold font-display mb-6 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">person</span>
+                            Identity &amp; Basic Info
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">First Name</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="e.g. Eleanor" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Last Name</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="e.g. Rigby" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nickname / Maiden Name</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="e.g. Ellie" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Gender</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent">
+<option>Select...</option>
+<option>Female</option>
+<option>Male</option>
+<option>Non-binary</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Life Details -->
+<section class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold font-display mb-6 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">history_edu</span>
+                            Life Details
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Date of Birth</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" type="date"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Birth Place</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-sm">location_on</span>
+<input class="pl-9 w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="City, Country" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Current Location (or Last Known)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-sm">home_pin</span>
+<input class="pl-9 w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" data-location="London" placeholder="Current city" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Relationships -->
+<section class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold font-display mb-6 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">family_history</span>
+                            Relationships
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Father</label>
+<div class="relative group">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="Search for member..." type="text"/>
+<button class="absolute right-2 top-2 p-1 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">add_circle</span></button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Mother</label>
+<div class="relative group">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="Search for member..." type="text"/>
+<button class="absolute right-2 top-2 p-1 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">add_circle</span></button>
+</div>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Spouse(s)</label>
+<div class="flex flex-wrap gap-2 mb-3">
+<!-- Example Tag -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary dark:text-accent dark:bg-accent/10 rounded-full text-xs font-medium">
+                                        Johnathan Rigby
+                                        <button class="hover:text-red-500"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+</div>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="Add another spouse..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Notes -->
+<section class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold font-display mb-6 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">notes</span>
+                            Biographical Notes
+                        </h3>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Family Lore &amp; Memories</label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-accent focus:border-accent" placeholder="Share anecdotes, professional history, or important life events..." rows="4"></textarea>
+</div>
+</section>
+<!-- Action Buttons Mobile -->
+<div class="flex gap-4 pt-4 md:hidden">
+<button class="flex-1 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-300">Cancel</button>
+<button class="flex-1 py-3 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/30">Save Member</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<p class="text-xs text-slate-500 dark:text-slate-400 font-sans">© 2024 FamilyWeave Genealogy Tools. Preserving heritage for generations.</p>
+</div>
+</footer>
+</div>
+</body></html>

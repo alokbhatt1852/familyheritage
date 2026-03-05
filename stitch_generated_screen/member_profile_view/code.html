@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FamilyWeave - Eleanor Genevieve Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f172a", // Navy
+                        "accent": "#0d9488",  // Teal
+                        "background-light": "#f8fafc",
+                        "background-dark": "#020617",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .tree-pattern {
+            background-color: transparent;
+            background-image: radial-gradient(#0d9488 0.5px, transparent 0.5px), radial-gradient(#0d9488 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.05;
+        }
+        .dark .tree-pattern {
+            background-image: radial-gradient(#0d9488 0.5px, transparent 0.5px), radial-gradient(#0d9488 0.5px, #020617 0.5px);
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen relative overflow-x-hidden">
+<div class="fixed inset-0 tree-pattern pointer-events-none"></div>
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header Component -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-accent rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-primary dark:text-white">FamilyWeave</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+<button class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-lg transition-colors flex items-center justify-center" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">dark_mode</span>
+</button>
+</div>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row max-w-6xl mx-auto w-full px-4 py-8 gap-8">
+<!-- Sidebar Profile View -->
+<aside class="w-full md:w-80 flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div class="size-40 rounded-full border-4 border-accent p-1">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" data-alt="Vintage portrait of Eleanor Genevieve Weaver" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCfKRe-pKtYxDj5Jed_NBAL3kOFMmHTleX4u3hzsfCh7rWuUUtSWxiSIRWDCA5m74ES4zwY3abhsbqEFOqpa1qt89SiNRNOXtETPwALs-RCVavX-SIW0zy3FhGCz3dJhoLbfcF1ZS_nTu2mvTAedNEPlDaSUwZki3A3381is653uLqmFZqTREsSkuAUoslAEDEPI1fdL3vc_avxsvncz0lmsesIq6ur2S-k05O-kttnmjR_eT6xlfBd0Xd85H0epy8P49aXEOe9iY')">
+</div>
+</div>
+<div class="absolute bottom-1 right-1 bg-accent text-white size-8 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-lg">
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-bold text-lg">Eleanor Weaver</h3>
+<p class="text-accent font-medium text-sm">1892 — 1974</p>
+</div>
+<div class="mt-6 w-full space-y-2">
+<div class="bg-accent/10 dark:bg-accent/20 text-accent text-xs font-bold uppercase tracking-wider py-2 px-4 rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">family_history</span>
+                                Direct Ancestor
+                            </div>
+</div>
+<nav class="mt-8 w-full flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white font-medium transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+                                Overview
+                            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-all" href="#">
+<span class="material-symbols-outlined">timeline</span>
+                                Timeline
+                            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-all" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+                                Gallery
+                            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+                                Documents
+                            </a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 flex flex-col gap-6">
+<div class="space-y-4">
+<div class="space-y-2">
+<h1 class="font-serif text-5xl md:text-6xl text-primary dark:text-white leading-tight">Eleanor Genevieve Weaver</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg">Wife of Silas Weaver, Mother of four</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Matriarch</span>
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Educator</span>
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Traveler</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
+<div class="size-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent shrink-0">
+<span class="material-symbols-outlined">cake</span>
+</div>
+<div>
+<p class="text-xs uppercase font-bold tracking-widest text-slate-400 mb-1">Birth</p>
+<p class="font-bold text-lg">May 14, 1892</p>
+<p class="text-sm text-slate-500">Charleston, South Carolina</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+<span class="material-symbols-outlined">sentiment_very_dissatisfied</span>
+</div>
+<div>
+<p class="text-xs uppercase font-bold tracking-widest text-slate-400 mb-1">Death</p>
+<p class="font-bold text-lg">October 2, 1974</p>
+<p class="text-sm text-slate-500">Asheville, North Carolina (Age 82)</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+<h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">menu_book</span>
+                            Biography
+                        </h2>
+<div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
+<p>
+                                Eleanor Genevieve Weaver was a pioneer of education in her community. Born in the coastal city of Charleston, she developed an early love for literature and history, which she later translated into a forty-year career as a beloved primary school teacher.
+                            </p>
+<p>
+                                In 1915, she married Silas Weaver during the height of the summer. Together, they navigated the challenges of the Great Depression and World War II, raising four children with a steadfast commitment to curiosity and kindness. Eleanor was known for her collection of handwritten travel journals, documenting her solo adventures across Europe in the late 1940s.
+                            </p>
+<p>
+                                Her legacy continues through the Weaver Family Scholarship, established in her name to support aspiring educators in rural Appalachia. She is remembered not just for the dates on her headstone, but for the thousands of lives she touched through the simple power of a story well told.
+                            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 p-4 bg-accent/5 dark:bg-accent/10 border border-accent/20 rounded-xl">
+<p class="text-xs font-bold text-accent uppercase">Parents</p>
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-300" data-alt="Small placeholder avatar"></div>
+<span class="text-sm font-medium">Samuel &amp; Martha</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-xs font-bold text-slate-400 uppercase">Spouse</p>
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-300" data-alt="Small placeholder avatar"></div>
+<span class="text-sm font-medium">Silas Weaver</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl">
+<p class="text-xs font-bold text-slate-400 uppercase">Children</p>
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-300" data-alt="Small placeholder avatar"></div>
+<span class="text-sm font-medium">4 Children</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>
